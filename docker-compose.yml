@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  monitor:
+    build: .
+    container_name: server-monitor
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - .env:/root/.env
+      - monitoring.db:/root/monitoring.db
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - TZ=Asia/Kolkata
